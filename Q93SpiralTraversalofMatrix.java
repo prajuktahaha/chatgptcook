@@ -13,35 +13,31 @@ public class Q93SpiralTraversalofMatrix {
                 arr[i][j] = sc.nextInt();
             }
         }
-        for(int j = 0 ; j < cols ; j++){
-            int top = 0;
-            int bottom = rows - 1;
-            while(top < bottom){
-                int temp = arr[top][j];
-                arr[top][j] = arr[bottom][j];
-                arr[bottom][j] = temp;
-                top++;
-            }
+        int top = 0;
+        int bottom = rows - 1;
+        int left = 0;
+        int right = cols - 1;
+        while(top <= bottom && left <= right){
+         for(int j = left ; j <= right ; j++){
+            System.out.print(arr[top][j] + " ");
         }
-        for(int i = 0 ; i < rows ; i++){
-            int left = 0;
-            int right = cols - 1;
-            while(left < right){
-                int temp = arr[i][left];
-                arr[i][left] = arr[i][right];
-                arr[i][right] = temp;
-                right--;
-            }
+        top++;
+        for(int i = top ; i <= bottom ; i++){
+            System.out.print(arr[i][right] + " ");
         }
-        for(int j = 0 ; j < cols ; j++){
-            int top = 0;
-            int bottom = rows -1;
-            while(top < bottom){
-                int temp = arr[top][j];
-                arr[top][j] = arr[bottom][j];
-                arr[bottom][j] = temp;
-                bottom--;
+        right--;
+        if(top <= bottom){
+            for(int j = right ; j >= left ; j--){
+              System.out.print(arr[bottom][j] + " ");
             }
+            bottom--;
+        }
+        if(left <= right){
+            for(int i = bottom ; i >= top ; i--){
+               System.out.print(arr[i][left] + " ");
+            }
+            left++;
+        }   
         }
     }
 }
