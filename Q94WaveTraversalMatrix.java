@@ -9,7 +9,7 @@ public class Q94WaveTraversalMatrix {
         int [][] arr = new int [rows][cols];
         System.out.println("enter the system : ");
         for(int i = 0 ; i < rows ; i++){
-            for(int j = 0 ; j < cols ; i++){
+            for(int j = 0 ; j < cols ; j++){
                 arr [i][j] = sc.nextInt();
             }
         }
@@ -17,9 +17,20 @@ public class Q94WaveTraversalMatrix {
         int left = 0;
         int bottom = rows - 1;
         int right  = cols - 1;
-        for(int i = top ; i <= bottom ; i++){
-            System.out.println(arr[i][right] + " ");
+
+        for(int j = 0 ; j < cols ; j++){
+            if(j % 2 == 0){
+                for(int i = 0 ;  i < rows ; i++){
+                  System.out.print(arr [i][j] + " ");
+                }
+            left++;
+            }
+            else{
+                for( int i = rows - 1 ; i >= 0 ; i--){
+                 System.out.print(arr[i][j] + " ");
+                }    
+            left++;
+            }
         }
-        for(int )
     }
 }
