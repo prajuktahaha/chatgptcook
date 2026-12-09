@@ -21,16 +21,22 @@ public class Q95BoundaryTraversal {
             System.out.print(arr[top][j] + " ");
         }
         top++;
-        for(int i = top ; i <= bottom ; i++){
-            System.out.print(arr[i][right] + " ");
+        if(top <= bottom){
+            for(int i = top ; i <= bottom ; i++){
+              System.out.print(arr[i][right] + " ");
+            }
         }
         right--;
-        for(int j = right ; j >= left ; j--){
-            System.out.print(arr[bottom][j] + " ");
+        if(top <= bottom){
+            for(int j = right ; j >= left ; j--){
+               System.out.print(arr[bottom][j] + " ");
+            }
         }
         bottom--;
-        for(int i = bottom  ; i >= top ; i--){
-            System.out.print(arr[i][left] + " ");
+        if(left <= right){
+            for(int i = bottom  ; i >= top ; i--){
+               System.out.print(arr[i][left] + " ");
+            }
         }
         left++;
     }
